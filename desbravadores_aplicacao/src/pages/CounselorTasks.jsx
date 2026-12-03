@@ -60,7 +60,7 @@ function TaskCard({ task, overlay = false, locked = false, onOpen }) {
       {task.descricao && <p>{task.descricao}</p>}
       <div className={styles.cardFooter}>
         {task.prazoEntrega && <span><i className="bx bx-time-five" /> {formatDate(task.prazoEntrega)}</span>}
-        {task.possuiEvidencia ? <strong><i className="bx bx-check-circle" /> Com evidência</strong> : null}
+        {!isNotebook && task.possuiEvidencia ? <strong><i className="bx bx-check-circle" /> Com evidência</strong> : null}
       </div>
     </article>
   );
