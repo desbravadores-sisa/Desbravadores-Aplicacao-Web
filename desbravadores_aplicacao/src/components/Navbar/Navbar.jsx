@@ -213,6 +213,10 @@ function Navbar({ profileVersion = 0 }) {
             <NavLink className={({ isActive }) => isActive ? styles.active : ""} to="/convites" onClick={() => setMobileMenuOpen(false)}>
               <i className='bx bx-envelope'></i> Convites
             </NavLink>
+
+            <NavLink className={({ isActive }) => isActive ? styles.active : ""} to="/usuarios" onClick={() => setMobileMenuOpen(false)}>
+              <i className='bx bx-user-check'></i> Usuários
+            </NavLink>
             </>
           )}
         </nav>
