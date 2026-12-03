@@ -5,7 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useNavigate } from "react-router-dom";
 import Modal from "../components/Modal/Modal";
 import modalStyles from "../components/Modal/Modal.module.css";
-import { enviarCheckinParaRevisao, enviarEvidencia, getCheckin, getKanbanBoard, marcarCheckin, updateTaskStatus } from "../service/api";
+import { enviarCheckinParaRevisao, enviarEvidencia, getCheckin, getKanbanBoard, marcarCheckin, marcarTodosCheckin, updateTaskStatus } from "../service/api";
 import styles from "./CounselorTasks.module.css";
 
 // Tela original de Nathan (feature/nathan, a2dbf60), ligada ao contrato real da API:
@@ -265,6 +265,17 @@ function TaskActionModal({ task, onClose, onChanged }) {
     }
   }
 
+  async function alternarTodos() {
+    try {
+      setErro("");
+      const marcarTodos = !checkin.desbravadores.every((item) => item.concluiu);
+      setCheckin(await marcarTodosCheckin(task.id, marcarTodos));
+      onChanged();
+    } catch (err) {
+      setErro(err.response?.data?.message || "Não foi possível salvar o check-in.");
+    }
+  }
+
   async function enviarCheckin() {
     try {
       setEnviando(true);
@@ -345,6 +356,17 @@ function TaskActionModal({ task, onClose, onChanged }) {
               {checkin.marcados} de {checkin.total} crianças cumpriram · caderno {checkin.nomeCaderno}
             </p>
             {checkin.total === 0 && <p className={styles.hint}>Nenhuma criança da sua unidade está vinculada a este caderno.</p>}
+            {checkin.total > 0 && (
+              <label className={styles.selectAll}>
+                <input
+                  type="checkbox"
+                  checked={checkin.desbravadores.every((item) => item.concluiu)}
+                  disabled={concluida}
+                  onChange={alternarTodos}
+                />
+                <span>Selecionar todos</span>
+              </label>
+            )}
             <ul className={styles.checkinList}>
               {checkin.desbravadores.map((item) => (
                 <li key={item.idDesbravador}>

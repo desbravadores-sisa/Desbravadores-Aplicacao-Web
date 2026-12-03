@@ -31,6 +31,8 @@
 .card[role="button"] { outline: none; }
 .card[role="button"]:focus-visible { box-shadow: 0 0 0 2px rgba(255, 101, 8, .45); }
 .checkinSummary { margin: 0; color: #172033; font-size: 13px; font-weight: 700; }
+.selectAll { display: flex; align-items: center; gap: 10px; margin: 4px 0; padding: 9px 11px; border: 1px solid #f3c9a4; border-radius: 10px; background: #fff7f0; color: #172033; font-size: 13px; font-weight: 700; cursor: pointer; }
+.selectAll input { width: 16px !important; height: 16px; margin: 0; accent-color: #ff6508; }
 .checkinList { display: grid; gap: 6px; margin: 4px 0; padding: 0; list-style: none; }
 .checkinList label { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; color: #172033; font-size: 13px; cursor: pointer; }
 .checkinList input { width: 16px !important; height: 16px; margin: 0; accent-color: #ff6508; }

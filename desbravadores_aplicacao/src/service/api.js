@@ -40,6 +40,11 @@ export function marcarCheckin(taskId, idDesbravador, concluiu) {
     return api.put(`/tarefas/${taskId}/checkin/${idDesbravador}`, { concluiu }).then((response) => response.data);
 }
 
+/** Marca/desmarca todas as crianças elegíveis de uma vez. */
+export function marcarTodosCheckin(taskId, concluiu) {
+    return api.put(`/tarefas/${taskId}/checkin`, { concluiu }).then((response) => response.data);
+}
+
 /** Envia para a Diretoria um check-in com parte das crianças marcadas. */
 export function enviarCheckinParaRevisao(taskId) {
     return api.post(`/tarefas/${taskId}/checkin/enviar`).then((response) => response.data);
