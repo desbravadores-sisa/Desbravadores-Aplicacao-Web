@@ -59,17 +59,21 @@ function UserCard({ user, units, unitsError, onSaveUnit, onRemove, canDeactivate
           <i className="bx bx-trash" />
         </button>
       )}
-      <div className={styles.unitEditor}>
-        <select aria-label={`Unidade de ${user.name}`} disabled={saving || Boolean(unitsError)}
-          value={selected} onChange={event => { setDraft(event.target.value); setError(""); }}>
-          <option value="">Sem unidade</option>
-          {units.map(unit => <option key={unit.id} value={unit.id}>{unit.name}</option>)}
-        </select>
-        <button className={`${headerStyles.addButton} ${styles.saveButton}`} type="button" disabled={saving || selected === current || Boolean(unitsError)} onClick={save}>
-          {saving ? "Salvando..." : "Salvar"}
-        </button>
-      </div>
-      {(error || unitsError) && <small className={styles.unitError} role="alert">{error || unitsError}</small>}
+      {user.role === "Conselheiro" && (
+        <>
+          <div className={styles.unitEditor}>
+            <select aria-label={`Unidade de ${user.name}`} disabled={saving || Boolean(unitsError)}
+              value={selected} onChange={event => { setDraft(event.target.value); setError(""); }}>
+              <option value="">Sem unidade</option>
+              {units.map(unit => <option key={unit.id} value={unit.id}>{unit.name}</option>)}
+            </select>
+            <button className={`${headerStyles.addButton} ${styles.saveButton}`} type="button" disabled={saving || selected === current || Boolean(unitsError)} onClick={save}>
+              {saving ? "Salvando..." : "Salvar"}
+            </button>
+          </div>
+          {(error || unitsError) && <small className={styles.unitError} role="alert">{error || unitsError}</small>}
+        </>
+      )}
     </article>
   );
 }
