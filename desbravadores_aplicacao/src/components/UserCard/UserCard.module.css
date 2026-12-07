@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  min-height: 64px;
-  padding: 10px 12px;
+  min-height: 56px;
+  padding: 8px 10px;
   border: 1px solid #edf0f3;
   border-radius: 12px;
   background: #fff;
@@ -74,7 +74,7 @@
 }
 
 .userRole {
-  flex: 0 1 118px;
+  flex: 0 0 auto;
   max-width: 32%;
   min-width: 0;
   text-align: right;
@@ -136,20 +136,41 @@
   }
 }
 
-.userCard { flex-wrap: wrap; }
 .unitEditor {
-  flex: 1 0 100%;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 5px;
+  margin-left: 8px;
 }
-.unitEditor select, .unitEditor button {
-  padding: 5px 8px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+
+.unitEditor select {
+  max-width: 100px;
+  height: 28px;
+  padding-inline: 5px;
+  border: 1px solid #dce2e8;
+  border-radius: 8px;
   background: white;
+  color: #374151;
   font: inherit;
+  font-size: 12px;
 }
-.unitEditor small { color: #a32d16; }
+
+.unitEditor .saveButton {
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.saveButton:disabled {
+  opacity: .65;
+  cursor: default;
+  box-shadow: none;
+}
+
+.unitError {
+  flex-basis: 100%;
+  color: #a32d16;
+}
+
+.userCard:has(.unitError) { flex-wrap: wrap; }

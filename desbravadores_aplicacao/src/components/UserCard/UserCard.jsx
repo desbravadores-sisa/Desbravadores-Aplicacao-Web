@@ -1,4 +1,5 @@
 import { useState } from "react";
+import headerStyles from "../SectionHeader/SectionHeader.module.css";
 import styles from "./UserCard.module.css";
 
 function UserCard({ user, units, unitsError, onSaveUnit, onRemove, canDeactivate = true }) {
@@ -64,11 +65,11 @@ function UserCard({ user, units, unitsError, onSaveUnit, onRemove, canDeactivate
           <option value="">Sem unidade</option>
           {units.map(unit => <option key={unit.id} value={unit.id}>{unit.name}</option>)}
         </select>
-        <button type="button" disabled={saving || selected === current || Boolean(unitsError)} onClick={save}>
+        <button className={`${headerStyles.addButton} ${styles.saveButton}`} type="button" disabled={saving || selected === current || Boolean(unitsError)} onClick={save}>
           {saving ? "Salvando..." : "Salvar"}
         </button>
-        {(error || unitsError) && <small role="alert">{error || unitsError}</small>}
       </div>
+      {(error || unitsError) && <small className={styles.unitError} role="alert">{error || unitsError}</small>}
     </article>
   );
 }
