@@ -6,7 +6,7 @@ import SectionHeader from "../components/SectionHeader/SectionHeader";
 import UserCard from "../components/UserCard/UserCard";
 import evidenceStyles from "./Evidencias.module.css";
 import styles from "./Convites.module.css";
-import api, { urlArquivo } from "../service/api";
+import api, { atualizarUnidadeUsuario, urlArquivo } from "../service/api";
 
 function getResponseItems(responseData, collectionName) {
   if (Array.isArray(responseData)) return responseData;
@@ -23,6 +23,7 @@ function mapApiUsers(responseData) {
       name,
       email: usuario.email ?? "",
       role: usuario.tipoConta ?? "",
+      unitId: usuario.idUnidade,
       unit: usuario.nomeUnidade ?? "",
       initial: name.charAt(0).toUpperCase(),
       fotoUrl: urlArquivo(usuario.fotoUrl),
@@ -170,6 +171,13 @@ function Convites() {
   const expiredInvites = invites.filter((invite) => (
     invite.status !== "ACEITO" && isInviteExpired(invite.expiresAt, currentTime)
   ));
+
+  async function saveUnit(user, unitId) {
+    const updated = await atualizarUnidadeUsuario(user.id, unitId);
+    setUsers(current => current.map(item => item.id === user.id
+      ? { ...item, unitId: updated.idUnidade, unit: updated.nomeUnidade ?? "" }
+      : item));
+  }
 
   function isCurrentUser(user) {
     if (!currentUser) return true;
@@ -356,6 +364,9 @@ function Convites() {
               <UserCard
                 key={user.id ?? user.email}
                 user={user}
+                units={units}
+                unitsError={unitsError}
+                onSaveUnit={saveUnit}
                 canDeactivate={!isCurrentUser(user)}
                 onRemove={openDeactivateUserModal}
               />

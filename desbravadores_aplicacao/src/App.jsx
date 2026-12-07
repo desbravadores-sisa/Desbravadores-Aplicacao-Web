@@ -15,7 +15,6 @@ import CounselorDesbravadores from "./pages/CounselorDesbravadores";
 import Convites from "./pages/Convites";
 import Evidencias from "./pages/Evidencias";
 import Tarefas from "./pages/Tarefas";
-import Usuarios from "./pages/Usuarios";
 
 function App() {
   return (
@@ -57,7 +56,7 @@ function AppRoutes() {
         <Route path="/convites" element={<><Navbar /><Convites /></>} />
         <Route path="/evidencias" element={<><Navbar /><Evidencias /></>} />
         <Route path="/tarefas" element={<><Navbar /><Tarefas /></>} />
-        <Route path="/usuarios" element={<><Navbar /><Usuarios /></>} />
+        <Route path="/usuarios" element={<Navigate to="/convites" replace />} />
         <Route path="/perfil" element={<PerfilPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

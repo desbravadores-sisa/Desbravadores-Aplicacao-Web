@@ -135,3 +135,21 @@
     text-align: left;
   }
 }
+
+.userCard { flex-wrap: wrap; }
+.unitEditor {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.unitEditor select, .unitEditor button {
+  padding: 5px 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+}
+.unitEditor small { color: #a32d16; }
