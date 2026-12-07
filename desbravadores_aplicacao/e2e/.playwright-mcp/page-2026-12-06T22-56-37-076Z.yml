@@ -1,0 +1,19 @@
+- main [ref=f1e3]:
+  - heading "Tigre da Montanha" [level=1] [ref=f1e5]
+  - paragraph [ref=f1e6]: Sistema de Gerenciamento das Tarefas
+  - generic [ref=f1e7]:
+    - heading "Entrar no Sistema" [level=2] [ref=f1e8]
+    - paragraph [ref=f1e9]: Acesse sua conta para continuar.
+    - generic [ref=f1e10]:
+      - generic [ref=f1e11]: E-mail
+      - textbox "E-mail" [active] [invalid] [ref=f1e12]:
+        - /placeholder: Digite seu e-mail
+      - alert [ref=f1e13]: Digite um e-mail válido
+    - generic [ref=f1e14]:
+      - generic [ref=f1e15]: Senha
+      - textbox "Senha" [invalid] [ref=f1e16]:
+        - /placeholder: Digite a senha
+      - alert [ref=f1e17]: A senha deve ter pelo menos 6 caracteres
+    - alert
+    - button "Entrar" [ref=f1e18] [cursor=pointer]
+  - status
